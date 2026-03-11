@@ -48,10 +48,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('admin.attendance.setting.store');
     Route::put('/admin/attendance/{attendance}', [AttendanceController::class, 'updateAttendance'])
         ->name('admin.attendance.update');
-    Route::get('/attendance/sessions/{sessionId}', [AttendanceController::class, 'showPage'])
-        ->name('attendance.session.show');
-    Route::get('/admin/attendance/sessions/{sessionId}/qrcode', [AttendanceController::class, 'currentToken'])
-        ->name('admin.attendance.session.qrcode');
+   
     Route::get('/admin/attendance/sessions/{sessionId}/members', [AttendanceController::class, 'members'])
         ->name('admin.attendance.session.members');
     Route::post('/admin/attendance/sessions/{sessionId}/rotate', [AttendanceController::class, 'forceRotate'])
@@ -101,3 +98,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 });
+
+ Route::get('/attendance/sessions/{sessionId}', [AttendanceController::class, 'showPage'])
+        ->name('attendance.session.show');
+    Route::get('/admin/attendance/sessions/{sessionId}/qrcode', [AttendanceController::class, 'currentToken'])
+        ->name('admin.attendance.session.qrcode');
